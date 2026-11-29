@@ -1,0 +1,8 @@
+.env
+.DS_Store
+/api/target
+
+# The X-ray detector: its Python environment and the model it downloads.
+/detector/.venv
+/detector/model.onnx
+__pycache__/
