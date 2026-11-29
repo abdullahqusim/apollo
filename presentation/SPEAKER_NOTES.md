@@ -10,10 +10,10 @@ Punchy cues per slide (keep closed during the talk). Full details for Q&A are at
 
 ## 02 · Motivation
 - Let the quote land: *"There are people suffering right now that don't have to be."*
-- Apollo fixes long patient waitlists and empty student chairs by taking calls 24/7 and booking them with the right student.
 
 ## 03 · The Paradox
 - Not a shortage of care, a scheduling bottleneck hitting patients, student dentists, and reception at the same time.
+- Apollo fixes long patient waitlists and empty student chairs by taking calls 24/7 and booking them with the right student.
 
 ## 04 · 01 Call
 - 24/7 voice intake, no app needed, **never takes personal info**.
@@ -40,7 +40,7 @@ Punchy cues per slide (keep closed during the talk). Full details for Q&A are at
 - Specialised roles, human-in-the-loop checkpoints, code-enforced guardrails, and live Postgres state.
 
 ## 12 · Roadmap (X-Ray Reveal)
-- Apollo Core + Clinical Notes are built; **reveal our AI X-Ray Analysis PoC** *(quick demo)*, with Recall & Cohort Tracker next.
+- Apollo is a platform built to help dental students learn and qualify: Apollo Core + Clinical Notes are built; **reveal our AI X-Ray Analysis PoC** *(quick demo)*, with Recall & Cohort Tracker next.
 
 ## 13 · Apollo (Closing)
 - *"Apollo, filling the gaps in dental care."* Open for questions.

@@ -395,14 +395,14 @@ export const SLIDES: SlideDef[] = [
         <div className="space-y-3">
           <Reveal>
             <h2 className="font-display text-3xl leading-[1.16] font-bold tracking-[-0.03em] text-zinc-950 sm:text-5xl">
-              One central CRM.{' '}
+              Built to help students qualify.{' '}
               <span className="text-sky-600">A modular AI roadmap.</span>
             </h2>
           </Reveal>
           <Fade delay={0.06}>
             <p className="max-w-2xl text-base leading-relaxed text-zinc-500">
-              Each focused AI module plugs directly into Apollo&apos;s patient profiles, expanding
-              the clinic ecosystem step by step.
+              Each focused AI module plugs into Apollo to support student clinicians in practice
+              and track their path to graduation, step by step.
             </p>
           </Fade>
         </div>

@@ -695,7 +695,7 @@ export function ArchitectureDiagram() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  06 · Roadmap: Core Apollo CRM + built and upcoming AI modules             */
+/*  06 · Roadmap: Core Apollo platform + built and upcoming AI modules        */
 /* -------------------------------------------------------------------------- */
 
 const ROADMAP_ITEMS: {
@@ -709,21 +709,21 @@ const ROADMAP_ITEMS: {
     icon: LayoutDashboard,
     status: 'Built',
     name: 'Apollo Core',
-    detail: '24/7 intake, local triage, and competency scheduling.',
+    detail: '24/7 intake, local triage, and student matching.',
     state: 'built',
   },
   {
     icon: FileText,
     status: 'Built',
     name: 'Clinical Notes',
-    detail: 'Structured visit notes saved to patient profiles.',
+    detail: 'Structured visit notes for student review.',
     state: 'built',
   },
   {
     icon: ScanLine,
     status: 'Proof of Concept',
     name: 'AI X-Ray Analysis',
-    detail: 'Radiograph findings surfaced in the patient record.',
+    detail: 'Radiograph findings surfaced to guide students.',
     state: 'poc',
   },
   {
@@ -1110,7 +1110,7 @@ export function PlatformBlueprint() {
             {[
               { y: 38, name: 'gpt-oss:20b', sub: 'Ollama (local LLM)' },
               { y: 80, name: 'Postgres', sub: 'Patients & targets' },
-              { y: 122, name: 'Apollo UI', sub: 'Live clinic CRM' },
+              { y: 122, name: 'Apollo UI', sub: 'Live student clinic app' },
             ].map((b) => (
               <g key={b.name}>
                 <rect
@@ -1167,7 +1167,7 @@ export function PlatformBlueprint() {
                 <ScanLine className="h-3.5 w-3.5 text-sky-600" aria-hidden />
               </div>
               <p className="mt-2 text-xs font-semibold text-zinc-950">AI X-Ray Analysis</p>
-              <p className="mt-0.5 text-[11px] text-zinc-600">Radiograph findings in CRM</p>
+              <p className="mt-0.5 text-[11px] text-zinc-600">Radiograph findings in profile</p>
             </div>
 
             <div className="rounded-xl border border-dashed border-zinc-200 bg-white p-3">
