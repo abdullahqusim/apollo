@@ -6,11 +6,12 @@ Brief cues per slide to review beforehand (keep closed during the talk).
 
 ## 01 · Apollo
 - Introduce the team and **Apollo: filling the gaps in dental care**.
-- One-sentence hook: *"Apollo is a local-first, AI-powered platform for university dental clinics that turns 24/7 patient intake into competency-matched appointments, with clinicians in control at every step."*
+- One-sentence hook: *"Apollo is a local-first, AI-powered appointment management platform for university dental clinics."*
 
 ## 02 · Motivation
 - Let the quote land for a beat: *"There are people suffering right now that don't have to be."*
 - Real university dental clinics have patients waiting years while students sit idle waiting for procedures they need to graduate.
+- Apollo fixes long patient waitlists and empty student chairs by taking patient calls 24/7 and booking them with the right student.
 
 ## 03 · The Paradox
 - Not a shortage of care, a scheduling and triage bottleneck hitting all 3 sides:
