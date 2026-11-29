@@ -1,75 +1,88 @@
 # Apollo · Speaker Notes
 
-Brief cues per slide to review beforehand (keep closed during the talk).
+Punchy cues per slide (keep closed during the talk). Full details for Q&A are at the bottom.
 
 ---
 
 ## 01 · Apollo
-- Introduce the team and **Apollo: filling the gaps in dental care**.
-- One-sentence hook: *"Apollo is a local-first, AI-powered appointment management platform for university dental clinics."*
+- *"Apollo is a local-first, AI-powered appointment management platform for university dental clinics."*
+- *"Filling the gaps in dental care."*
 
 ## 02 · Motivation
-- Let the quote land for a beat: *"There are people suffering right now that don't have to be."*
-- Real university dental clinics have patients waiting years while students sit idle waiting for procedures they need to graduate.
-- Apollo fixes long patient waitlists and empty student chairs by taking patient calls 24/7 and booking them with the right student.
+- Let the quote land: *"There are people suffering right now that don't have to be."*
+- Apollo fixes long patient waitlists and empty student chairs by taking calls 24/7 and booking them with the right student.
 
 ## 03 · The Paradox
-- Not a shortage of care, a scheduling and triage bottleneck hitting all 3 sides:
-  - **Patients:** stuck on paper forms and 2+ year waits.
-  - **Student dentists:** empty chairs and stalled competency targets required to qualify.
-  - **Reception:** buried in manual intake calls and matching.
-- Apollo fixes this for clinical learning and patient access at the same time.
+- Not a shortage of care, a scheduling bottleneck hitting patients, student dentists, and reception at the same time.
 
 ## 04 · 01 Call
-- Patient calls the 24/7 clinic line at any hour, no app or account needed.
-- Voice agent asks what's wrong and takes a mobile number to text.
-- Emphasise: it **never takes personal info** on the call.
+- 24/7 voice intake, no app needed, **never takes personal info**.
 
 ## 05 · 02 Triage
-- Transcript lands locally; **gpt-oss:20b** (Ollama) writes a short summary and picks 1 of 7 categories.
-- **Human-in-the-loop:** nothing goes out automatically. Reception/clinician inspects the reasoning and clicks **Approve** or **Deny**.
+- Local LLM summarises the call; a clinician inspects and clicks **Approve** or **Deny**.
 
 ## 06 · 03 Match
-- Point out we intentionally used **plain deterministic rules, not an LLM**, to assign the student.
-- Priority: students focused on that procedure with the most graded passes still left to qualify.
-- Every match has a readable, auditable reason.
+- **Plain rules, not an LLM**: picks the student who needs that procedure most to qualify.
 
 ## 07 · 04 Schedule
-- Approved caller gets a text link, registers, and picks a free slot in that student's diary.
-- Appointment lands straight in Apollo, where reception can move or edit it freely.
-- **Closed loop:** after the visit, supervisor grades update who gets the next patient.
+- Patient picks a slot via texted link; it syncs straight into Apollo, and supervisor grades close the loop.
 
 ## 08 · Off the Grid
-- Be upfront about the cloud boundary: **only the phone call** touches Twilio and ElevenLabs.
-- Everything sensitive stays **on-device**: Rust/Axum API, Ollama (`gpt-oss:20b`), Postgres records, and the Apollo staff app.
+- Only the phone call touches the cloud (Twilio + ElevenLabs); all records and reasoning stay on-device.
 
 ## 09 · Now the Real Thing (Live Demo)
-- Pause and switch to the live Apollo app.
-- Walk through: live call landing on triage → local summary appearing → clicking Approve → patient link & diary sync.
+- Switch to live Apollo: incoming call → local summary → Approve → booking link & diary sync.
 
 ## 10 · Privacy & Local-First
-- Quick recap of why clinics can actually trust this:
-  - Inference and storage stay on hospital hardware.
-  - PII stays out of summaries; outbound texts contain zero symptoms.
-  - Transcripts are treated as untrusted input and schema-checked in code.
-  - No clinical advice or diagnosis; a human signs off every call.
+- Local inference and DB, PII stripped from summaries, untrusted transcripts schema-checked in code, zero diagnosis.
 
 ## 11 · AI Architecture
-- Directly address the **AI on Campus** technical angle:
-  - **Specialised roles:** voice agent + local triage model + deterministic allocation engine.
-  - **HITL checkpoints:** hard pause so clinicians inspect reasoning before action.
-  - **Guardrails in code:** Rust API enforces strict output fields against prompt injection.
-  - **Structured state:** Postgres tracks student competency progress and streams live events.
+- Specialised roles, human-in-the-loop checkpoints, code-enforced guardrails, and live Postgres state.
 
-## 12 · Roadmap (X-Ray Reveal + Quick Demo)
-- Zoom out: Apollo is a central local CRM that grows via modular AI plugins.
-- Already built: **Apollo Core** and **Clinical Notes**.
-- **Reveal:** **AI X-Ray Analysis** proof of concept, surfacing radiograph findings straight inside the patient profile *(switch for quick X-Ray demo here)*.
-- Coming next: **Recall & Follow-up** and a **Cohort Tracker** for school-wide competency analytics.
+## 12 · Roadmap (X-Ray Reveal)
+- Apollo Core + Clinical Notes are built; **reveal our AI X-Ray Analysis PoC** *(quick demo)*, with Recall & Cohort Tracker next.
 
 ## 13 · Apollo (Closing)
-- One-line wrap: *"Apollo, filling the gaps in dental care."*
-- Open the floor for questions.
+- *"Apollo, filling the gaps in dental care."* Open for questions.
 
-## 14 · System Overview (Optional Q&A Backdrop)
-- Tap right during Q&A to leave the full-screen visual architecture blueprint up on screen while answering technical questions (no need to narrate it).
+## 14 · System Overview (Q&A Backdrop)
+- Leave up silently during Q&A as a visual map of the whole system.
+
+---
+
+# Reference Dump (Q&A & Deep-Dive Details)
+
+### Core Problem & Context
+- Real university dental clinics have patients waiting **2+ years** on paper/postal forms while student dentists sit idle waiting for specific procedures they need to graduate.
+- Three-sided relief:
+  - **Patients:** 24/7 phone intake + texted self-booking link instead of paper forms and phone tag.
+  - **Student dentists:** matched to the exact procedures they still need to hit graduation targets.
+  - **Reception:** freed from manual phone intake and matching; 1-click Approve/Deny on local summaries and full drag/edit control on the diary.
+
+### End-to-End Pipeline Details
+- **01 Call:** Caller phones the clinic line at any hour. Voice agent collects symptoms and a callback mobile number only, with zero personal details.
+- **02 Triage:** Transcript lands locally; **gpt-oss:20b** (running via **Ollama**) produces reasoning, a short summary, and picks **1 of 7** categories. Nothing is sent automatically; a clinician/receptionist reviews and approves or denies.
+- **03 Match:** Deterministic allocation rules (no LLM) rank students focused on that procedure with the most graded passes still remaining, giving every match a readable, auditable `reason`.
+- **04 Schedule:** Approved caller receives an SMS link, registers, and chooses a time in that student's diary. Appointment appears live in Apollo. After the visit, supervisor grading updates the student's passes and feeds the next allocation.
+
+### Off-the-Grid & Privacy Architecture
+- **Cloud boundary:** Only the live call and outbound SMS touch **Twilio** and **ElevenLabs**.
+- **On-device core:** **Rust / Axum API**, **Ollama (`gpt-oss:20b`)**, **Postgres** records, and the **Apollo** staff app all run on hospital hardware.
+- **PII & safety guardrails:**
+  - Summaries strip name, phone number, DOB, and address.
+  - Outbound SMS links carry zero clinical symptoms.
+  - Transcripts are treated as untrusted input; Rust schema validation locks model output to fixed fields (`summary`, `category`, `contact_number`) to block prompt injection and hallucinations.
+  - No medical advice or diagnosis is ever generated by the AI.
+
+### AI on Campus Alignment (Level 2 & Level 3)
+- **Specialised roles:** Decoupled components across the 24/7 voice intake agent, local triage model, and deterministic allocation engine.
+- **Human-in-the-loop checkpoints:** Mandatory pause after triage so clinicians inspect model reasoning before any patient action happens.
+- **Code-enforced guardrails:** Validation middleware in Rust rather than relying on prompt-only instructions.
+- **Structured state & live events:** Postgres persists competency targets, graded passes, and patient state, streaming live updates to the Apollo UI via **SSE (Server-Sent Events)**.
+
+### Modular Roadmap & X-Ray PoC
+- **Apollo Core (Built):** 24/7 intake, local triage, and competency-based scheduling.
+- **Clinical Notes (Built):** Structured visit notes attached directly inside each patient profile.
+- **AI X-Ray Analysis (Proof of Concept):** Automated radiograph findings surfaced straight inside the patient record in Apollo.
+- **Recall & Follow-up (Next):** Automated post-visit check-ins and follow-up booking reminders.
+- **Cohort Tracker (Next):** School-wide visibility into student targets and clinical progress.
